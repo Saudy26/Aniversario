@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <title>
+   Feliz 6 meses a tu lado
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+  --wine:#7a0000;
+  --ink:#6b0f1a;
+  --grey:#8c8c8c;
+  --pink:#ead0d3;
+  --paper:#fff;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+html {
+  scroll-padding-top:env(safe-area-inset-top,0px);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--wine);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  color:var(--grey);
+  min-height:100vh;
+}
+
+.screen {
+  display:none;
+  min-height:100vh;
+}
+
+.screen.on {
+  display:block;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+.script {
+  font-family:'Pinyon Script',cursive,Georgia,serif;
+  color:var(--ink);
+  font-weight:400;
+}
+
+em.w {
+  font-style:italic;
+  color:var(--ink);
+  font-weight:600;
+}
+
+.small {
+  font-family:Lora,Georgia,serif;
+  font-size:.78rem;
+  letter-spacing:.04em;
+}
+
+.panel {
+  background:var(--paper);
+  margin:14px;
+  min-height:calc(100vh - 28px);
+  position:relative;
+  overflow:hidden;
+}
+
+.pill {
+  display:inline-block;
+  background:var(--wine);
+  color:#fff;
+  font-family:Lora,serif;
+  font-size:.62rem;
+  padding:3px 8px;
+}
+
+.ph {
+  background:var(--pink);
+}
+
+/* portada */
+#intro.on {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+#bgs,#bgs img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#bgs img {
+  opacity:0;
+  transition:opacity 1.6s;
+}
+
+#bgs img.show {
+  opacity:1;
+}
+
+#intro .veil {
+  position:absolute;
+  inset:0;
+  background:rgba(90,0,0,.4);
+}
+
+.card {
+  position:relative;
+  background:var(--paper);
+  padding:38px 34px 30px;
+  text-align:center;
+  width:min(480px,88vw);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+.card h1 {
+  margin:0;
+  font-size:clamp(2.6rem,11vw,4rem);
+  line-height:1;
+  font-weight:400;
+}
+
+.card h1 span {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:.5em;
+  color:var(--grey);
+}
+
+.card p {
+  margin:14px 0 22px;
+  font-style:italic;
+  font-size:1.2rem;
+}
+
+.btn {
+  background:var(--wine);
+  color:#fff;
+  border:0;
+  padding:10px 30px;
+  font-family:Lora,serif;
+  font-size:.85rem;
+  letter-spacing:.08em;
+}
+
+/* sobre */
+#env.on {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:34px;
+  min-height:100vh;
+  text-align:center;
+  padding:20px;
+}
+
+#env h2 {
+  color:#fff;
+  font-size:2.4rem;
+  margin:0;
+  font-weight:400;
+  font-family:'Pinyon Script',cursive;
+}
+
+.envelope {
+  position:relative;
+  width:min(330px,80vw);
+  height:min(215px,52vw);
+  background:#f3dfe1;
+  cursor:pointer;
+  box-shadow:0 18px 40px rgba(0,0,0,.4);
+}
+
+.envelope .flap {
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:58%;
+  background:#e6c3c8;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .8s;
+  z-index:3;
+}
+
+.envelope .front {
+  position:absolute;
+  inset:0;
+  background:#f8ebec;
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  z-index:2;
+}
+
+.envelope .letter {
+  position:absolute;
+  left:8%;
+  right:8%;
+  top:8%;
+  bottom:10%;
+  background:#fff;
+  transition:transform .9s .5s;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.4rem;
+  color:var(--wine);
+}
+
+.envelope .seal {
+  position:absolute;
+  left:50%;
+  top:52%;
+  transform:translate(-50%,-50%);
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--wine);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:4;
+  transition:opacity .4s;
+}
+
+.envelope.open .flap {
+  transform:rotateX(180deg);
+  z-index:0;
+}
+
+.envelope.open .letter {
+  transform:translateY(-68%);
+}
+
+.envelope.open .seal {
+  opacity:0;
+}
+
+.ghost {
+  background:none;
+  border:1px solid #fff;
+  color:#fff;
+  padding:10px 34px;
+  font-family:Lora,serif;
+  font-size:.85rem;
+  letter-spacing:.1em;
+}
+
+/* cabecera y pie de página */
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:22px 24px 0;
+}
+
+.top .mid {
+  text-align:center;
+  flex:1;
+}
+
+.top .mid b {
+  font-weight:400;
+  color:var(--ink);
+}
+
+.foot {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  justify-content:space-between;
+  padding:0 24px 20px;
+}
+
+.foot button {
+  background:none;
+  border:0;
+  color:var(--grey);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;
+  padding:0;
+}
+
+.foot span {
+  color:var(--grey);
+  font-size:1.05rem;
+}
+
+.foot b {
+  color:var(--ink);
+  font-weight:600;
+}
+
+.pg {
+  display:none;
+  min-height:calc(100vh - 28px);
+  padding-bottom:70px;
+}
+
+.pg.on {
+  display:block;
+}
+
+.title {
+  text-align:center;
+  font-size:clamp(1.9rem,6vw,2.7rem);
+  font-style:italic;
+  line-height:1.1;
+  margin:26px 0 22px;
+  color:var(--grey);
+  padding:0 20px;
+}
+
+.title .script {
+  font-size:1.5em;
+  vertical-align:-.1em;
+}
+
+/* historia */
+.story {
+  max-width:700px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+.ev {
+  display:grid;
+  grid-template-columns:70px 1fr;
+  gap:14px;
+  padding:16px 0;
+  border-top:1px solid var(--pink);
+}
+
+.ev .d {
+  color:var(--ink);
+  font-size:1.5rem;
+  font-style:italic;
+  line-height:1;
+}
+
+.ev h3 {
+  margin:0 0 4px;
+  font-weight:600;
+  color:var(--ink);
+  font-size:1.3rem;
+}
+
+.ev p {
+  margin:0;
+  font-size:1.15rem;
+  line-height:1.45;
+  color:#6d6d6d;
+}
+
+/* muro */
+
+/* muro de recuerdos */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 0 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.fr {
+  position: relative;
+  border: 3px solid var(--wine);
+  aspect-ratio: 4 / 5;
+}
+
+.fr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fr .pill {
+  position:absolute;
+  bottom:16px;
+  left:-12px;
+}
+
+.fr:nth-child(even) .pill {
+  left:auto;
+  right:-12px;
+}
+
+.fr:nth-child(3n) img {
+  filter:grayscale(1);
+}
+
+/* playlist */
+.star {
+  position:absolute;
+  width:90px;
+  height:90px;
+  background:var(--pink);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+
+.songs {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:26px 10px;
+  padding:0 0 0 14px;
+  max-width:1000px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+
+.song {
+  text-align:center;
+  cursor:pointer;
+}
+
+.rec {
+  position:relative;
+  aspect-ratio:1.45/1;
+  margin-bottom:14px;
+}
+
+.rec .cv {
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  z-index:2;
+}
+
+.rec .disc {
+  position:absolute;
+  right:0;
+  top:0;
+  height:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 3px);
+  z-index:1;
+  transform:translateX(0);
+}
+
+.rec .disc::after {
+  content:"";
+  position:absolute;
+  inset:36%;
+  border-radius:50%;
+  background:var(--wine);
+  box-shadow:0 0 0 3px #111;
+}
+
+.song.playing .disc {
+  animation:spin 3s linear infinite;
+}
+
+to {
+  transform:rotate(360deg);
+}
+
+.rec .play {
+  position:absolute;
+  left:8px;
+  bottom:8px;
+  z-index:3;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:0;
+  background:var(--wine);
+  color:#fff;
+  font-size:.8rem;
+}
+
+.lyric {
+  font-size:.98rem;
+  line-height:1.2;
+  color:#777;
+  padding:0 8px;
+}
+
+.lyric b {
+  color:var(--ink);
+  font-weight:600;
+}
+
+.name {
+  margin-top:8px;
+  font-family:Lora,serif;
+  font-size:.72rem;
+  color:var(--ink);
+}
+
+.hint {
+  text-align:center;
+  font-family:Lora,serif;
+  font-size:.68rem;
+  margin-top:26px;
+  color:#aaa;
+}
+
+.embed {
+  margin-top:10px;
+  padding:0 8px;
+}
+
+.embed iframe {
+  width:100%;
+  height:152px;
+  border:0;
+  display:block;
+}
+  </style>
+ </head>
+ <body>
+  <!-- 1 · PORTADA -->
+  <div class="screen on" id="intro">
+   <div id="bgs">
+   </div>
+   <div class="veil">
+   </div>
+   <div class="card">
+    <h1 class="script">
+     Feliz 6 meses
+     <br/>
+     <span>
+      a tu lado
+     </span>
+    </h1>
+    <p>
+     cada d&iacute;a contigo es mi favorito
+    </p>
+    <button class="btn" id="toEnv">
+     CONTINUAR
+    </button>
+   </div>
+  </div>
+  <!-- 2 · SOBRE -->
+  <div class="screen" id="env">
+   <h2>
+    Tengo algo para ti&hellip;
+   </h2>
+   <div class="envelope" id="envelope">
+    <div class="letter">
+     &hearts;
+    </div>
+    <div class="front">
+    </div>
+    <div class="flap">
+    </div>
+    <div class="seal">
+     &hearts;
+    </div>
+   </div>
+   <button class="ghost" id="openBtn">
+    ABRIR
+   </button>
+  </div>
+  <!-- 3 · PÁGINAS -->
+  <div class="screen" id="main">
+   <div class="panel">
+    <div class="pg on">
+     <div class="top small">
+      <span>
+       6 meses
+      </span>
+      <div class="mid">
+       <b>
+        nuestra historia
+       </b>
+      </div>
+      <span>
+       &hearts;
+      </span>
+     </div>
+     <div class="title">
+      Dear
+      <span class="script">
+       Isaac
+      </span>
+     </div>
+     <div class="story">
+      <div class="ev">
+       <div class="d">
+        
+       </div>
+       <div>
+        <h3>
+         22/11/2026
+        </h3>
+        <p>
+Cuando te conocí, nunca pensé que llegaríamos a ser tan cercanos. Te veía siempre y sentía cómo mi mundo, lleno de caos, se esfumaba cuando me hacías reír en clases.
+
+Dices que te hacía muchas caras, pero realmente mi cara no expresa mucho mis emociones, y menos cuando estoy con personas nuevas. Convivir y hablar contigo, o ver cómo bromeabas con tus amigos, me hizo darme cuenta de lo mucho que estaba pendiente de ti y de cuánto me importabas. Sin darme cuenta, quedé profundamente enamorada de ti.
+
+Cada palabra y cada acción que haces demuestran el amor que sientes hacia mí. Espero que yo también cause ese efecto o percepción en ti. Capaz no soy la mejor, pero sí sé que soy la persona que ha llegado a amarte más que nadie.
+
+¡Tiiiii amoooo! Eres el mejor. Por este y muchos mesecitos más a tu lado mi campeón.
+        </p>
+       </div>
+    </div>
+   </div>
+  </div>
+  <div class="pg">
+     <div class="top small">
+      <span>
+       09
+      </span>
+      <div class="mid">
+       <b>
+        muro de recuerdos
+       </b>
+      </div>
+      <span>
+       02
+      </span>
+     </div>
+     <div class="title">
+      you are 
+      <span class="script">
+       my 
+      </span>
+       favorite 
+      <em class="w">
+       memory
+      </em>
+     </div>
+     <div class="wall" id="wall">
+     </div>
+    </div>
+    <div class="pg" style="overflow:hidden">
+     <div class="star" style="left:-30px;top:20px">
+     </div>
+     <div class="star" style="right:-30px;top:60px;transform:rotate(15deg)">
+     </div>
+     <div class="top small">
+      <span>
+      </span>
+      <div class="mid">
+       <b>
+        songs that remind me of you
+       </b>
+      </div>
+      <span>
+      </span>
+     </div>
+     <div class="title">
+      Every song is a little 
+      <br/>
+      reminder of how much 
+      <span class="script">
+       I love you
+      </span>
+     </div>
+     <div class="songs" id="songs">
+     </div>
+     <p class="hint">
+      toca un disco para escucharlo
+     </p>
+    </div>
+    <div class="foot small">
+     <button id="back">
+      back
+     </button>
+     <span>
+      page
+      <b id="pn">
+       1
+      </b>
+      of 3
+     </span>
+     <button id="next">
+      next
+     </button>
+    </div>
+   </div>
+  </div>
+  <script>
+   /* ═══════════ EDITA AQUÍ ═══════════
+   Cambia los nombres de archivo por los de tus fotos/canciones.
+   Pon los archivos en la MISMA carpeta que este .html (o usa una URL completa).
+   Si una imagen no existe, se muestra un cuadro rosa de relleno. */
+
+const FOTOS_FONDO = ["img/portada.png","img/portada.png","img/portada.png"];
+
+const RECUERDOS = [
+  {src:"img/sucumple.jpeg", label:"nuestra primera foto"},
+  {src:"img/7.jpeg", label:"my favorite person"},
+  {src:"img/1.jpeg", label:"ese día"},
+  {src:"img/4.jpeg", label:"mi lugar favorito"},
+  {src:"img/11.jpeg", label:"siempre contigo"},
+  {src:"img/6.jpeg", label:"6 meses"},
+  {src:"img/10.jpeg", label:"un día especial"},
+  {src:"img/3.jpeg", label:"my happiness"},
+  {src:"img/9.jpeg", label:"contigo todo es mejor"},
+  {src:"img/2.jpeg", label:"mi recuerdo favorito"},
+  {src:"img/8.jpeg", label:"another beautiful day"},
+  {src:"img/12.jpeg", label:"por muchos momentos más"}
+];
+
+/* Elige UNA forma para que suene dentro de la página al darle play:
+   audio:   "cancion1.mp3"  → archivo mp3 en la carpeta (la más segura)
+   youtube: "dQw4w9WgXcQ"  → solo el ID del video (lo que va después de v= en el link)
+   spotify: "4cOdK2wGLETKBW3PvgPWqT" → solo el ID de la canción (lo que va después de /track/)
+   link:    (opcional) si falla todo, abre este enlace en otra pestaña.
+   Prioridad: audio > youtube > spotify. */
+const CANCIONES = [
+  {
+    titulo: "Contigo Amor",
+    artista: "Angel Perez",
+    cover: "Abrazo infantil en estilo Polaroid.png",
+    audio: "Contigo Amor (feat. XODERICK).mp3",
+    link: "",
+    frase: "Te lo repito si tu quieres, Yo te necesito, Si no estoy contigo, Yo me debilito"
+  },
+  {
+    titulo: "Here with e",
+    artista: "D4vd",
+    cover: "Pareja al atardecer junto al mar.png",
+    audio: "d4vd - Here With Me [Official Music Video].mp3",
+    link: "",
+    frase: "As long as I'm with you, I've got a smile on my face"
+  },
+  {
+    titulo: "Mi Vida Entera",
+    artista: "Morat",
+    cover: "Retrato Polaroid de hermanas abrazadas.png",
+    audio: "Morat - Mi Vida Entera (Live) Vevo X.mp3",
+    link: "",
+    frase: "Voy a rogarle sin descanso al tiempo, Que esta canción dure mi vida entera"
+  }
+];
+/* ═══════════ FIN DE LO EDITABLE ═══════════ */
+
+const $=s=>document.querySelector(s);
+const ph=()=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#ead0d3"/><text x="200" y="270" font-size="90" text-anchor="middle" fill="#fff">♥</text></svg>');
+function img(src,cls){const i=new Image();if(cls)i.className=cls;i.onerror=()=>{i.onerror=null;i.src=ph()};i.src=src;i.alt="";return i}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+
+/* fondo de portada */
+FOTOS_FONDO.forEach((s,i)=>{const e=img(s);if(!i)e.classList.add('show');$('#bgs').appendChild(e)});
+let bi=0;if(FOTOS_FONDO.length>1)setInterval(()=>{const b=document.querySelectorAll('#bgs img');b[bi].classList.remove('show');bi=(bi+1)%b.length;b[bi].classList.add('show')},4500);
+
+/* sobre */
+$('#toEnv').onclick=()=>show('env');
+function openEnv(){$('#envelope').classList.add('open');setTimeout(()=>show('main'),1700)}
+$('#openBtn').onclick=openEnv;$('#envelope').onclick=openEnv;
+
+/* muro */
+RECUERDOS.forEach(r=>{const f=document.createElement('div');f.className='fr';f.appendChild(img(r.src));f.insertAdjacentHTML('beforeend',`<span class="pill">${esc(r.label)}</span>`);$('#wall').appendChild(f)});
+
+/* canciones */
+const player=new Audio();let cur=null;
+function stopAll(){player.pause();if(cur){cur.classList.remove('playing');cur.querySelector('.play').textContent='▶';const e=cur.querySelector('.embed');e&&e.remove()}cur=null}
+function mark(d){d.classList.add('playing');d.querySelector('.play').textContent='❚❚';cur=d}
+player.onended=stopAll;
+CANCIONES.forEach(c=>{
+  const d=document.createElement('div');d.className='song';
+  const rec=document.createElement('div');rec.className='rec';
+  const cv=img(c.cover,'cv');rec.appendChild(cv);
+  rec.insertAdjacentHTML('beforeend','<div class="disc"></div><button class="play" aria-label="Reproducir">▶</button>');
+  d.appendChild(rec);
+  d.insertAdjacentHTML('beforeend',`<div class="lyric">“${esc(c.frase).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}”</div><div class="name">${esc(c.titulo)} — ${esc(c.artista)}</div>`);
+  d.onclick=e=>{
+    if(e.target.closest('.embed'))return;
+    const mine=cur===d;stopAll();if(mine)return;
+    if(c.audio){
+      player.src=c.audio;player.play().then(()=>mark(d)).catch(()=>{if(c.link)open(c.link,'_blank','noopener')});
+    }else if(c.youtube||c.spotify){
+      const w=document.createElement('div');w.className='embed';
+      w.innerHTML=c.youtube?`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(c.youtube)}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`:`<iframe src="https://open.spotify.com/embed/track/${encodeURIComponent(c.spotify)}" allow="autoplay; encrypted-media"></iframe>`;
+      d.appendChild(w);mark(d);
+    }else if(c.link){open(c.link,'_blank','noopener')}
+  };
+  $('#songs').appendChild(d);
+});
+
+/* páginas */
+let p=0;const pgs=document.querySelectorAll('.pg');
+function go(n){p=(n+pgs.length)%pgs.length;pgs.forEach((e,i)=>e.classList.toggle('on',i===p));$('#pn').textContent=p+1;scrollTo(0,0)}
+$('#next').onclick=()=>go(p+1);$('#back').onclick=()=>go(p-1);
+  </script>
+ </body>
+</html>
